@@ -8,6 +8,14 @@ Golden miso-butter ramen: one pack of instant noodles, upgraded with exact amoun
 
 Serve it straight away, while the broth is still steaming.
 
+## What's in the bowl
+
+- Broth boost: miso and butter melted into the soup base.
+- Protein: a soft egg and sliced chashu-style pork.
+- Vegetables: spring onion and sweetcorn for crunch and colour.
+- Toppings: chilli oil and sesame seeds to finish.
+- Timing: noodles cooked just short of soft, then rested in the broth.
+
 ## Run it
 
 ```sh
