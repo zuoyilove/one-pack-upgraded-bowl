@@ -6,6 +6,8 @@ text on every run, no network, no randomness, no input files.
 
 from pathlib import Path
 
+ENTRY_PATH = Path("/output/entry.txt")
+
 RECIPE = """GOLDEN MISO-BUTTER RAMEN
 One pack instant noodles, any flavour.
 
@@ -23,8 +25,10 @@ TOPPINGS: 1 tsp toasted sesame, 1 tsp crispy garlic.
 VARIATIONS: Smoky tomato - 2 tbsp tomato paste and a pinch of sugar replace miso and butter; add smoked paprika. Green garden - olive oil for butter, basil, lime.
 TIPS: Cook noodles 1 min short of packet time; they finish in the broth, never soggy. Spinach and peas go in last, off the boil, staying bright. Rest 1 min: butter and miso thicken into a glossy, clinging broth."""
 
+CHAR_COUNT = len(RECIPE)
+
 # The gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters.
-assert 1 <= len(RECIPE) <= 1000, f"recipe is {len(RECIPE)} chars, gate is 1-1000"
+assert 1 <= CHAR_COUNT <= 1000, f"recipe is {CHAR_COUNT} chars, gate is 1-1000"
 
 # The brief: one single pack, exact amounts for broth boost, protein,
 # vegetables, egg and toppings, timed steps, two variations, three tips.
@@ -38,10 +42,14 @@ assert RECIPE.count("TIPS:") == 1 and RECIPE.count(". ", RECIPE.index("TIPS:")) 
 
 
 def main() -> None:
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(RECIPE, encoding="utf-8")
-    print(f"wrote {out} ({len(RECIPE)} chars)")
+    ENTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    ENTRY_PATH.write_text(RECIPE, encoding="utf-8")
+    # Round-trip guard: the file on disk must be the recipe, byte for byte,
+    # with no trailing newline added (984 chars is the counted length).
+    written = ENTRY_PATH.read_text(encoding="utf-8")
+    assert written == RECIPE, "written file differs from the recipe text"
+    assert not written.endswith("\n"), "entry must not end with a newline"
+    print(f"wrote {ENTRY_PATH} ({CHAR_COUNT} chars)")
 
 
 if __name__ == "__main__":
