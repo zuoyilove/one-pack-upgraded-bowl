@@ -16,6 +16,18 @@ Serve it straight away, while the broth is still steaming.
 - Toppings: chilli oil and sesame seeds to finish.
 - Timing: noodles cooked just short of soft, then rested in the broth.
 
+## How the bowl comes together
+
+- Start the kettle and get a wide bowl ready before the noodles go in.
+- Drop the noodle block into boiling water and stir once so it loosens.
+- While it cooks, whisk miso into a spoonful of hot broth until smooth.
+- Melt a knob of butter into the soup and watch it turn glossy.
+- Lift the noodles a touch early and let them finish in the seasoned broth.
+- Crown the bowl with a halved soft egg, its yolk still jammy.
+- Scatter spring onion and sweetcorn over the top for colour and bite.
+- Finish with a swirl of chilli oil and a pinch of sesame seeds.
+- Eat it hot, chopsticks first, broth last.
+
 ## Run it
 
 ```sh
