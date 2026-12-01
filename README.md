@@ -6,6 +6,8 @@
 
 Golden miso-butter ramen: one pack of instant noodles, upgraded with exact amounts for the broth boost, protein, vegetables, egg and toppings, timed cooking steps, two variation ideas and three tips for a bowl that stays rich, balanced and never soggy. The program writes the recipe (984 characters) to `/output/entry.txt`.
 
+Serve it straight away, while the broth is still steaming.
+
 ## Run it
 
 ```sh
